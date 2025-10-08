@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@import "swiper/css";  
+@import "swiper/css/navigation";  
+@import "swiper/css/pagination"; 
+@import '@fontsource/inter'; 
+@import "tw-animate-css"; 
+
+@custom-variant dark (&:is(.dark *));
+*{font-family: "Roboto";}
+@font-face {
+    font-family: 'MyCustomFont';
+    src: url('/public/font.otf') format('opentype');
+  }
+
+:root {--radius: 0.625rem;--background: oklch(1 0 0);--foreground: oklch(0.145 0 0);--card: oklch(1 0 0);--card-foreground: oklch(0.145 0 0);--popover: oklch(1 0 0);--popover-foreground: oklch(0.145 0 0);--primary: oklch(0.205 0 0);--primary-foreground: oklch(0.985 0 0);--secondary: oklch(0.97 0 0);--secondary-foreground: oklch(0.205 0 0);--muted: oklch(0.97 0 0);--muted-foreground: oklch(0.556 0 0);--accent: oklch(0.97 0 0);--accent-foreground: oklch(0.205 0 0);--destructive: oklch(0.577 0.245 27.325);--border: oklch(0.922 0 0);--input: oklch(0.922 0 0);--ring: oklch(0.708 0 0);--chart-1: oklch(0.646 0.222 41.116);--chart-2: oklch(0.6 0.118 184.704);--chart-3: oklch(0.398 0.07 227.392);--chart-4: oklch(0.828 0.189 84.429);--chart-5: oklch(0.769 0.188 70.08);--sidebar: oklch(0.985 0 0);--sidebar-foreground: oklch(0.145 0 0);--sidebar-primary: oklch(0.205 0 0);--sidebar-primary-foreground: oklch(0.985 0 0);--sidebar-accent: oklch(0.97 0 0);--sidebar-accent-foreground: oklch(0.205 0 0);--sidebar-border: oklch(0.922 0 0);--sidebar-ring: oklch(0.708 0 0);}
+
+.dark {--background: oklch(0.145 0 0);--foreground: oklch(0.985 0 0);--card: oklch(0.205 0 0);--card-foreground: oklch(0.985 0 0);--popover: oklch(0.205 0 0);--popover-foreground: oklch(0.985 0 0);--primary: oklch(0.922 0 0);--primary-foreground: oklch(0.205 0 0);--secondary: oklch(0.269 0 0);--secondary-foreground: oklch(0.985 0 0);--muted: oklch(0.269 0 0);--muted-foreground: oklch(0.708 0 0);--accent: oklch(0.269 0 0);--accent-foreground: oklch(0.985 0 0);--destructive: oklch(0.704 0.191 22.216);--border: oklch(1 0 0 / 10%);--input: oklch(1 0 0 / 15%);--ring: oklch(0.556 0 0);--chart-1: oklch(0.488 0.243 264.376);--chart-2: oklch(0.696 0.17 162.48);--chart-3: oklch(0.769 0.188 70.08);--chart-4: oklch(0.627 0.265 303.9);--chart-5: oklch(0.645 0.246 16.439);--sidebar: oklch(0.205 0 0);--sidebar-foreground: oklch(0.985 0 0);--sidebar-primary: oklch(0.488 0.243 264.376);--sidebar-primary-foreground: oklch(0.985 0 0);--sidebar-accent: oklch(0.269 0 0);--sidebar-accent-foreground: oklch(0.985 0 0);--sidebar-border: oklch(1 0 0 / 10%);--sidebar-ring: oklch(0.556 0 0);}
+
+@theme inline {--radius-sm: calc(var(--radius) - 4px);--radius-md: calc(var(--radius) - 2px);--radius-lg: var(--radius);--radius-xl: calc(var(--radius) + 4px);--color-background: var(--background);--color-foreground: var(--foreground);--color-card: var(--card);--color-card-foreground: var(--card-foreground);--color-popover: var(--popover);--color-popover-foreground: var(--popover-foreground);--color-primary: var(--primary);--color-primary-foreground: var(--primary-foreground);--color-secondary: var(--secondary);--color-secondary-foreground: var(--secondary-foreground);--color-muted: var(--muted);--color-muted-foreground: var(--muted-foreground);--color-accent: var(--accent);--color-accent-foreground: var(--accent-foreground);--color-destructive: var(--destructive);--color-border: var(--border);--color-input: var(--input);--color-ring: var(--ring);--color-chart-1: var(--chart-1);--color-chart-2: var(--chart-2);--color-chart-3: var(--chart-3);--color-chart-4: var(--chart-4);--color-chart-5: var(--chart-5);--color-sidebar: var(--sidebar);--color-sidebar-foreground: var(--sidebar-foreground);--color-sidebar-primary: var(--sidebar-primary);--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);--color-sidebar-accent: var(--sidebar-accent);--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);--color-sidebar-border: var(--sidebar-border);--color-sidebar-ring: var(--sidebar-ring);}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;}
+  body {
+    @apply bg-background text-foreground;}}
+
+    .ant-image-mask {
+      display: none !important;
+    }
+  /* dropdown antd */
+.custom-dropdown-menu {
+  background-color: #333 !important;
+  opacity: "10" !important;
+  color: white !important;
+  display: inline-block ;
+  padding: 0px 5px !important;
+
+}
+
+.custom-dropdown-menu .ant-dropdown-menu-item {
+  color: white !important;
+}
+
+.custom-dropdown-menu .ant-dropdown-menu-item:hover {
+  background-color: #444 !important;
+  opacity: 10 !important;
+  color: white !important;
+}
+
+/* modal */
+.custom-dark-modal .ant-modal-content,.custom-dark-modal .ant-modal-header, .ant-input, .ant-select-selector {
+  background-color: #333 !important;
+  color: white !important;
+}
+.ant-modal-wrap {
+  overflow: hidden !important;
+}
+
+/* Select status */
+
+.custom-select-dark .ant-select-selector {
+  background-color: #333 !important;
+  color: white !important;
+  border: none !important;
+}
+
+.custom-select-dark .ant-select-selection-item {
+  color: white !important;
+}
+
+.custom-select-dark .ant-select-arrow {
+  color: white !important;
+}
+
+/* Status dropdown */
+.ant-select-selector {
+  background-color: #333 !important;
+  color: #fff !important;
+  border-color: #555 !important;
+}
+
+.ant-select-dropdown {
+  background-color: #333 !important;
+  color: #fff !important;
+}
+
+.ant-select-item-option-content {
+  color: #fff !important;
+}
+.ant-select-item-option:hover {
+  background-color: #444 !important;
+  color: #fff !important;
+}
+
+/* Các item không hover vẫn giữ màu tối */
+.ant-select-item-option {
+  background-color: #333 !important;
+  color: #fff !important;
+}
+
+.ant-image-img, .ant-image{
+  width: 100% !important;
+}
+
+.infinite-scroll-component__outerdiv {
+  width: 100% !important;
+}
+
+/* input */
+.ant-input, .ant-input-textarea {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: white;
+  border-radius: 1rem;
+}
+.ant-form-item-required, label {
+  color: white !important;
+}
+
+.ant-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ant-input::placeholder,
+.ant-input-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* --- Giao diện chung cho panel popup --- */
+.dark-datepicker-popup .ant-picker-panel {
+  background-color: rgba(0, 0, 0, 0.85) !important;
+  color: white !important;
+}
+
+
+/* --- Mũi tên điều hướng tháng/năm --- */
+.dark-datepicker-popup .ant-picker-header button, 
+.dark-datepicker-popup .ant-picker-content th {
+  color: white !important;
+}
+
+/* --- Ngày thường --- */
+.dark-datepicker-popup .ant-picker-cell-inner {
+  color: white !important;
+}
+
+/* --- Hover ngày --- */
+.dark-datepicker-popup .ant-picker-cell:hover .ant-picker-cell-inner {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+}
+
+/* --- Ngày được chọn hoặc hôm nay --- */
+.dark-datepicker-popup .ant-picker-cell-selected .ant-picker-cell-inner,
+.dark-datepicker-popup .ant-picker-cell-in-view.ant-picker-cell-today .ant-picker-cell-inner {
+  background-color: #3986f2 !important;
+  color: white !important;
+}
+
+/* --- Header/Footer --- */
+.dark-datepicker-popup .ant-picker-header {
+  color: white !important;
+  border: none !important;
+}
+.dark-datepicker-popup .ant-picker-footer {
+  background-color: rgba(0, 0, 0, 0.85) !important;
+  color: white !important;
+  border: none !important;
+}
+
+
+/* --- Input chính --- */
+.custom-dark-datepicker {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border: none !important;
+  color: white !important;
+  border-radius: 1rem;
+  padding: 0.5rem 1rem;
+}
+
+/* --- Input text --- */
+.custom-dark-datepicker .ant-picker-input > input {
+  background-color: transparent !important;
+  color: white !important;
+}
+
+/* --- Placeholder --- */
+.custom-dark-datepicker .ant-picker-input > input::placeholder {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* --- Calendar icon --- */
+.custom-dark-datepicker .ant-picker-suffix {
+  color: white !important;
+}
+
+/* table */
+.ant-table-container, .ant-table-thead{
+  background-color: rgba(88, 134, 220, 0.2) !important;
+}
+
+.ant-table-container:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+
+.custom-carousel .react-multiple-carousel__arrow {
+  z-index: 10;
+}
+
+.custom-carousel .react-multiple-carousel__arrow--left {
+  left: 2px !important;
+  scale: 0.8;
+}
+
+.custom-carousel .react-multiple-carousel__arrow--right {
+  right: 2px !important;
+  scale: 0.8 !important;
+}
